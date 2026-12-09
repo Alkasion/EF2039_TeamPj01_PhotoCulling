@@ -1,0 +1,16 @@
+# Project metadata. Installation is done with requirements.txt / environment.yml;
+# this file pins the supported Python version and configures pytest.
+[project]
+name = "photocull"
+version = "0.1.0"
+description = "Local, privacy-first photo culling: duplicates and people"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Euihyeon Hwang" },
+    { name = "Seokjin Yang" },
+    { name = "Geumhyeong Lee" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

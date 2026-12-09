@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# PhotoCull outputs (created when the app runs)
+_review/
+photocull_report.json
+PhotoCull_Albums/
+
+# Model weights (downloaded automatically; their licences forbid redistribution)
+*.pt
+*.pth
+*.onnx
