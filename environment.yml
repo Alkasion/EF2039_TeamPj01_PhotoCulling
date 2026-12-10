@@ -1,0 +1,11 @@
+# Conda environment for PhotoCull.
+# Create it with:   conda env create -f environment.yml
+# Activate it with: conda activate photocull
+name: photocull
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
