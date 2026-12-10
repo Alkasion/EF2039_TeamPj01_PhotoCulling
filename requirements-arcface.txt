@@ -1,0 +1,6 @@
+# Install into the existing PhotoCull environment. Preserve NumPy 1.x.
+numpy<2
+insightface==0.7.3
+onnxruntime==1.20.1
+albumentations<2
+opencv-python-headless<4.12
