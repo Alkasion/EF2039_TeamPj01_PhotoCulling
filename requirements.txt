@@ -1,0 +1,36 @@
+# PhotoCull dependencies for Python 3.12 (required: the code uses 3.12 syntax).
+# Python 3.13+ is not supported: facenet-pytorch 2.6.0 requires torch<2.3,
+# and torch 2.2 has no builds for Python 3.13.
+# The pinned versions were chosen to be mutually compatible; change them together.
+
+# --- deep-learning base (CPU builds work; a GPU is optional) ---
+torch==2.2.2
+torchvision==0.17.2
+numpy<2
+pillow==10.2.0
+
+# --- AI models ---
+open_clip_torch==2.24.0     # CLIP embedder: near-duplicates
+insightface==0.7.3          # SCRFD face detector + ArcFace embedder (People tab)
+onnxruntime==1.20.1         # runs the InsightFace models
+albumentations<2            # insightface 0.7.3 breaks with albumentations 2
+facenet-pytorch==2.6.0      # MTCNN face detector + InceptionResnetV1 face embedder (legacy)
+
+# --- extra photo formats ---
+rawpy==0.27.1               # camera RAW files (.RW2, .CR2, .NEF, .ARW, .DNG, ...) via LibRaw
+pillow-heif==0.18.0         # iPhone HEIC/HEIF photos (macOS wheels need macOS 14+)
+
+# --- classic image processing and clustering ---
+imagehash
+opencv-python-headless<4.12 # 4.12 and newer require numpy 2
+scikit-learn
+scipy                       # face clustering (complete linkage)
+
+# --- web UI ---
+gradio==4.44.1
+fastapi<0.116               # newer FastAPI/Starlette break the page rendering of gradio 4.x
+huggingface_hub<1.0         # gradio 4.x imports names that were removed in 1.0
+pydantic<2.11               # gradio 4.x fails to build its API schema with newer pydantic
+
+# --- tests ---
+pytest
